@@ -1,5 +1,8 @@
 # 5.2.4
 
+## Housekeeping
+1. Built against Spring Data 2.3.0, not changes needed.
+
 ## Bug fixes
 1. [Missing LSI Indexes Projection Settings](https://github.com/boostchicken/spring-data-dynamodb/issues/19)
 2. [Failed to register dynamoDBMapperRef](https://github.com/boostchicken/spring-data-dynamodb/issues/25)
