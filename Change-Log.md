@@ -8,6 +8,7 @@
 ## New Features
 1. [Ability to apply filter expressions to a Query](https://github.com/boostchicken/spring-data-dynamodb/issues/27)
 
+With static parameters
 ```	
 @Query(fields = "leaveDate", limit = 1, filterExpression = "contains(#field, :value)",
 			expressionMappingNames = {@ExpressionAttribute(key = "#field", value = "name")},
@@ -15,6 +16,13 @@
 	List<User> findByPostCode(String postCode);
 ```
 
+With dynamic parameters from methods
+```
+	@Query(fields = "leaveDate", limit = 1, filterExpression = "contains(#field, :value)",
+			expressionMappingNames = {@ExpressionAttribute(key = "#field", value = "name")},
+			expressionMappingValues = {@ExpressionAttribute(key=":value", parameterName = "projection")})
+	List<User> findByPostCode(@Param("postCode") String postCode, @Param("projection") String projection);
+```
 2. [Support for Nested Repositories](https://github.com/boostchicken/spring-data-dynamodb/pull/24)
 ```
 @EnableDynamoDBRepositories(basePackages = "org.socialsignin.spring.data.dynamodb.domain.sample", considerNestedRepositories = true)
